@@ -1,7 +1,7 @@
 ## KA-22PCAPAIO3 internals
 ## install some tools:: 
 ```adb
-sudo apt install device-tree-compiler
+sudo apt install device-tree-compiler rkdeveloptool
 sudo apt install adb fastboot
 ```
 ## UART
