@@ -988,3 +988,38 @@ gpd.tee.firmware.implementation.binaryversion
 gpd.tee.firmware.manufacturer
 
 ```
+## Pictures
+<img src="imgs/IMG_20261218_173030556_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_173115397_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_173721409_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_173733961_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_173903098_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_174043701_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_174050471_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_174054413_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_174103120_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_174112392_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_174114398_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_174130331_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_174145921_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_174148350_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_174158987_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_174202972_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_174206981_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_174208803_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_174211275_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_174213679_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_174223787_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_174230489_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_174234857_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_174237925_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_174244787_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_174305540_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_174308845_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_195611122_HDR.jpg"><br>
+<img src="imgs/IMG_20261218_195615587_HDR.jpg"><br>
+<img src="imgs/IMG_20261220_133909550_HDR.jpg"><br>
+<img src="imgs/IMG_20261220_133938755_HDR.jpg"><br>
+<img src="imgs/IMG_20261220_134025698_HDR.jpg"><br>
+<img src="imgs/IMG_20261220_134050585_HDR.jpg"><br>
+<img src="imgs/IMG_20261220_134114037_HDR.jpg"><br>
