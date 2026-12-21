@@ -1,0 +1,2 @@
+# Set the initial PulseAudio volume on every boot.
+VOLUME=20%

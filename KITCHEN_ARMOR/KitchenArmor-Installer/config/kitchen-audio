@@ -1,0 +1,22 @@
+#!/bin/bash
+# Board-specific ALSA routing verified on RK3399_DOUBLELINE_V2.1.
+set -euo pipefail
+[[ $EUID == 0 ]] || { echo 'Run as root.' >&2; exit 1; }
+card=$(awk '/rockchiprt5640c/ {print $1; exit}' /proc/asound/cards)
+[[ $card =~ ^[0-9]+$ ]] || { echo 'RT5640 card missing.' >&2; exit 1; }
+# On first boot configure the signal path; subsequent boots restore saved state.
+state=/var/lib/kitchen-armor/audio-initialized
+if [[ -f $state && ${1:-} != --reset ]]; then
+    alsactl restore "$card"
+    exit
+fi
+amixer -c "$card" sset 'Speaker' 50%
+for ctl in 'Stereo DAC MIXL DAC L1' 'Stereo DAC MIXR DAC R1' \
+           'SPK MIXL DAC L1' 'SPK MIXR DAC R1' \
+           'SPOL MIX SPKVOL L' 'SPOR MIX SPKVOL R' \
+           'Speaker Channel' 'Speaker L' 'Speaker R'; do
+    amixer -c "$card" sset "$ctl" on
+done
+alsactl store "$card"
+install -d /var/lib/kitchen-armor
+touch "$state"

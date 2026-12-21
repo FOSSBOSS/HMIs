@@ -1,0 +1,12 @@
+#!/bin/bash
+# Read-only diagnosis; works over SSH. Does not touch eMMC.
+for f in /proc/device-tree/model /proc/asound/cards; do echo "=== $f ==="; tr '\0' '\n' < "$f"; done
+uname -a
+findmnt /
+ip -br addr
+ls -la /run/weston /run/kitchen-kiosk 2>/dev/null
+pgrep -af 'weston|firefox|pulseaudio|http.server' || true
+curl --noproxy '*' -I --max-time 3 http://127.0.0.1:8000/ || true
+sudo -u kiosk env HOME=/home/kiosk XDG_RUNTIME_DIR=/run/kitchen-kiosk pactl list short sinks || true
+sudo -u kiosk env HOME=/home/kiosk XDG_RUNTIME_DIR=/run/kitchen-kiosk pactl list short sink-inputs || true
+tail -n 60 /var/log/kitchen-kiosk.log 2>/dev/null || true

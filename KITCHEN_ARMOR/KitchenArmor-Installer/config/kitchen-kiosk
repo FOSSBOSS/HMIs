@@ -1,0 +1,45 @@
+#!/bin/bash
+set -u
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+[[ -e /etc/kitchen-no-kiosk ]] && exit 0
+exec >>/var/log/kitchen-kiosk.log 2>&1
+VOLUME=20%
+[[ ! -f /etc/default/kitchen-armor ]] || . /etc/default/kitchen-armor
+SOCKET=/run/weston/wayland-1
+RUNTIME=/run/kitchen-kiosk
+URL=http://127.0.0.1:8000/
+echo "Starting kiosk: $(date -Is)"
+for ((i=0; i<60; i++)); do
+    [[ -S $SOCKET ]] && break
+    sleep 1
+done
+[[ -S $SOCKET ]] || { echo 'ERROR: Weston socket missing'; exit 1; }
+chgrp kiosk /run/weston "$SOCKET" && chmod 750 /run/weston && chmod 660 "$SOCKET" && \
+    install -d -m 700 -o kiosk -g kiosk "$RUNTIME" || exit 1
+# Audio failures should not prevent Firefox launching.
+/usr/local/sbin/kitchen-audio || echo 'WARNING: ALSA configuration failed'
+pa() { sudo -u kiosk env HOME=/home/kiosk XDG_RUNTIME_DIR="$RUNTIME" "$@"; }
+pa pulseaudio --start || echo 'WARNING: PulseAudio failed to start'
+SINK=''
+for ((i=0; i<20; i++)); do
+    SINK=$(pa pactl list short sinks 2>/dev/null | awk '$2 ~ /^alsa_output\.(platform-rt5640-sound|0)\./ {print $2; exit}')
+    [[ -n $SINK ]] && break
+    sleep 1
+done
+if [[ -n $SINK ]]; then
+    echo "Using audio sink: $SINK"
+    pa pactl set-default-sink "$SINK" || true
+    pa pactl set-sink-volume "$SINK" "$VOLUME" || true
+    pa pactl set-sink-mute "$SINK" 0 || true
+else
+    echo 'WARNING: RT5640 audio sink not found'
+fi
+# The HTTP server is supervised separately by SysVinit.
+ready=0
+for ((i=0; i<30; i++)); do
+    if pa curl --noproxy '*' -fsS --max-time 2 "$URL" >/dev/null 2>&1; then ready=1; break; fi
+    sleep 1
+done
+[[ $ready == 1 ]] || { echo 'ERROR: local HTTP server not reachable'; exit 1; }
+echo 'Launching Firefox'
+exec /usr/local/bin/kitchen-browser

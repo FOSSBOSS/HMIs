@@ -1,0 +1,8 @@
+#!/bin/bash
+# Run as root (or via sudo). Uses the tested Firefox launch, not --kiosk.
+exec sudo -u kiosk env \
+    HOME=/home/kiosk SHELL=/bin/bash LC_ALL=C \
+    XDG_RUNTIME_DIR=/run/kitchen-kiosk \
+    WAYLAND_DISPLAY=/run/weston/wayland-1 \
+    GDK_BACKEND=wayland MOZ_ENABLE_WAYLAND=1 LIBGL_ALWAYS_SOFTWARE=1 \
+    dbus-run-session -- firefox-esr --no-remote "${1:-http://127.0.0.1:8000/index.html}"

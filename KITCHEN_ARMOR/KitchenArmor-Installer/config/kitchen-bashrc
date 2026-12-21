@@ -1,0 +1,13 @@
+# Kitchen Armor interactive Bash settings
+if [[ $- == *i* ]]; then
+    shopt -s histappend
+    HISTSIZE=10000
+    HISTFILESIZE=20000
+    case ${PROMPT_COMMAND:-} in
+        *'history -a'*) ;;
+        *) PROMPT_COMMAND="history -a; ${PROMPT_COMMAND:-:}" ;;
+    esac
+    if ! shopt -oq posix && [[ -r /usr/share/bash-completion/bash_completion ]] && ! declare -F _init_completion >/dev/null; then
+        . /usr/share/bash-completion/bash_completion
+    fi
+fi

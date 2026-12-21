@@ -1,0 +1,6 @@
+*.img
+*.img.gz
+*.img.xz
+*.img.sha256
+*.log
+SketchyScore/

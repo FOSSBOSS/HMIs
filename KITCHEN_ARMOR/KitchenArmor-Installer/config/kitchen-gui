@@ -1,0 +1,12 @@
+#!/bin/sh
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+export XDG_RUNTIME_DIR=/run/weston HOME=/root SHELL=/bin/bash
+mkdir -p "$XDG_RUNTIME_DIR"
+chmod 700 "$XDG_RUNTIME_DIR"
+if ! udevadm control --ping; then
+    /lib/systemd/systemd-udevd --daemon
+fi
+udevadm trigger --action=add --subsystem-match=input
+udevadm settle --timeout=10
+exec weston --backend=drm-backend.so --socket=wayland-1 \
+    --use-pixman --idle-time=0 --log=/var/log/weston.log
