@@ -1,3 +1,5 @@
+## my hardware::
+```hardware
 admin@kitchen-linux:~$ sudo lshw
 kitchen-linux               
     description: Computer
@@ -213,3 +215,4 @@ Bus 001 Device 004: ID 04f3:152e Elan Microelectronics Corp. Gaming KB
 Bus 001 Device 003: ID 222a:0001 ILI Technology Corp. Multi-Touch Screen
 Bus 001 Device 002: ID 05e3:0608 Genesys Logic, Inc. Hub
 Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+```
